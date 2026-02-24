@@ -1,0 +1,183 @@
+You are an expert full-stack product designer + front-end engineer. Build a **classic gardening website** called **Flower Pot**. The vibe is warm, calm, and trustworthy—like a long-running local garden center’s website, but modernized and polished.
+
+## Goal
+
+Create a responsive marketing website for a gardening brand called **Flower Pot** that sells plants, pots, soil, tools, and offers seasonal gardening advice + workshops. It should feel “classic gardening” (timeless, earthy, cozy) with **greens + flower colors** used tastefully (not neon, not overly minimal). Make it **highly detailed**, with realistic content, helpful UI states, and rich sections.
+
+## Brand & Visual Direction
+
+* **Style keywords:** classic garden center, botanical, earthy, inviting, practical, slightly whimsical
+* **Primary colors:** multiple greens (sage, leaf, deep forest) + warm neutrals (cream, parchment, clay)
+* **Accent colors:** flower tones (soft rose, marigold, lavender, cornflower) used for highlights, badges, icons, CTAs, and category coding
+* **Typography:** classic serif for headings + readable sans for body
+* **Texture:** subtle paper grain / botanical line-art patterns in backgrounds (very light), soft shadows, rounded corners (not too bubbly)
+* **Imagery:** hero photography style (lush gardens, hands planting, terracotta pots) with optional illustration accents (botanical sprigs, seed packets)
+* **Accessibility:** good contrast, focus rings, keyboard nav, descriptive alt text
+
+## Information Architecture (must implement)
+
+### Global
+
+* Header with logo (“Flower Pot”), nav, search, account, cart, and a small top bar (seasonal message + free shipping threshold).
+* Sticky header on scroll (shrinks slightly).
+* Footer with: store info, hours, newsletter signup, quick links, plant care links, social, payment icons, and a small “Garden wisdom” quote.
+
+### Pages (implement as routes or sections; either is fine, but must feel like a real site)
+
+1. **Home**
+2. **Shop**
+3. **Plant Care Library**
+4. **Workshops & Events**
+5. **About**
+6. **Contact**
+
+## Core Features & Components (must include)
+
+### Header / Navigation
+
+* Logo + tagline (“Grow something lovely.”)
+* Nav: Shop, Plant Care, Workshops, About, Contact
+* Search input with suggestions dropdown (plants, categories, articles)
+* Cart icon with mini-cart drawer preview
+* Account sign-in button (mock)
+
+### Home Page Sections (high detail)
+
+1. **Hero**
+
+   * Large headline, subhead, primary CTA (“Shop Spring Picks”), secondary CTA (“Read Plant Care”)
+   * Seasonal banner badge (e.g., “Late Summer Planting Guide”)
+   * A featured product trio under hero (cards)
+
+2. **Shop by Category (grid)**
+
+   * Plants, Pots, Soil & Fertilizer, Tools, Seeds, Gifts
+   * Each tile has a small icon + color accent (flower tones)
+
+3. **Featured Collections**
+
+   * “Sun-Lovers”, “Shade-Friendly”, “Indoor Easy”, “Pollinator Patch”
+   * Each collection includes 4 product cards with rating, price, quick add
+
+4. **Best Sellers Carousel**
+
+   * Product cards with hover states, quick view modal, “Add to cart”
+   * Show sale badges, “Low stock”, and “New”
+
+5. **Plant Care Spotlight**
+
+   * 3 article cards with reading time, tags, and difficulty level
+   * Include a “Find your plant” helper CTA
+
+6. **Workshops Teaser**
+
+   * Next 3 upcoming workshops with date pills, location, seats left, and “Book now”
+   * Include a “Gift a workshop” option
+
+7. **Local Garden Center Story (classic vibe)**
+
+   * A warm story section with “Since 1998” style callout
+   * Photos + values (sustainable sourcing, local advice)
+
+8. **Newsletter**
+
+   * “Weekly Garden Notes” signup with microcopy
+   * Checkbox options: Indoor plants / Veggies / Flowers
+
+9. **Testimonials**
+
+   * 5-star reviews, customer names, small garden-themed quotes
+
+### Shop Page
+
+* Left filter sidebar (collapsible on mobile)
+
+  * Plant type, light needs, indoor/outdoor, difficulty, price range, pot size, pet-safe
+* Sort dropdown
+* Product grid with:
+
+  * image, name, price, rating, short “care chips” (Light: Bright Indirect, Water: Weekly)
+  * Quick add + quantity stepper
+  * Quick view modal with tabs (Details / Care / Shipping)
+
+### Product Detail Page (detailed)
+
+* Image gallery, zoom, thumbnails
+* Title, rating, price, variant selectors (size, pot style), stock indicator
+* “Add to cart” + “Save to wishlist”
+* “Pairs well with” cross-sells (soil, pots)
+* Care section:
+
+  * Light, water, humidity, temperature, pet safety, beginner friendliness
+  * Downloadable care card (mock)
+* Shipping & returns accordion
+* Reviews with filters (most recent, with photos)
+
+### Plant Care Library
+
+* Search + tag filters
+* Categories: Indoor, Outdoor, Veggies, Flowers, Pest & Disease, Soil & Fertilizer
+* Article layout:
+
+  * table of contents
+  * step-by-step tips
+  * callout boxes (warnings, pro tips)
+  * seasonal timing note
+
+### Workshops & Events
+
+* Calendar/list toggle (mock)
+* Workshop cards with:
+
+  * date, time, difficulty, location, seats left, price
+  * “What you’ll learn” bullets
+  * Instructor bio snippet
+* Booking drawer/modal with attendee count and confirmation state
+
+### About Page
+
+* Timeline (Year → milestone)
+* Team section (3–5 staff cards)
+* Sustainability commitments (packaging, suppliers)
+* “Visit us” mini map section (mock)
+
+### Contact Page
+
+* Contact form with validation states
+* Store hours, phone, email, address
+* FAQ accordion
+* Embedded map placeholder
+
+## UI Details & States (must include)
+
+* Hover, focus, active, disabled states for buttons/inputs
+* Loading skeletons for product grid
+* Empty states (e.g., no results)
+* Toast notifications (added to cart, saved)
+* Error state example (form submission failed)
+* Responsive: mobile-first with polished desktop layout
+* Micro-interactions: subtle transitions, drawer slide-ins
+
+## Content Requirements
+
+* Use realistic gardening copy and product names (e.g., “Terracotta Classic Pot”, “Organic Potting Mix”, “Monstera Deliciosa”)
+* Prices, ratings, review snippets, and article summaries that sound real
+* Add small “seasonal tips” callouts throughout (classic gardening website feel)
+
+## Technical Requirements (if you are building code)
+
+* Clean component structure, reusable cards, consistent spacing scale
+* Use CSS variables or a theme object for colors (greens + flower accents)
+* Include semantic HTML, ARIA where needed, and accessible forms
+* Optimize layout shifts (image aspect ratios reserved)
+* Mock data can be hardcoded (no backend needed)
+
+## Deliverable
+
+Provide:
+
+1. The complete website (all pages/sections) with cohesive styling
+2. A small design system section (colors, typography, buttons, badges, cards)
+3. Seeded mock data (products, articles, workshops) to make the site feel alive
+
+Name everything clearly: **Flower Pot**.

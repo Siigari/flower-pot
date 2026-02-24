@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flower Pot — Grow something lovely.</title>
+  <meta name="description" content="Plants, pots, soil, tools, and expert gardening advice from Portland's favorite garden center since 1998.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+</head>
+<body>
+
+  <!-- ═══════ Top Bar ═══════ -->
+  <div class="top-bar" id="top-bar">
+    <div class="container" id="top-bar-message"></div>
+  </div>
+
+  <!-- ═══════ Header ═══════ -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Open menu">&#9776;</button>
+
+      <a href="#/" class="logo" data-link>
+        <span class="logo-icon">&#x1F331;</span>
+        <div>
+          <div class="logo-text">Flower Pot</div>
+          <div class="logo-tagline">Grow something lovely.</div>
+        </div>
+      </a>
+
+      <nav class="nav" id="main-nav" aria-label="Main navigation">
+        <a href="#/shop" class="nav-link" data-link>Shop</a>
+        <a href="#/care" class="nav-link" data-link>Plant Care</a>
+        <a href="#/workshops" class="nav-link" data-link>Workshops</a>
+        <a href="#/about" class="nav-link" data-link>About</a>
+        <a href="#/contact" class="nav-link" data-link>Contact</a>
+      </nav>
+
+      <div class="search-wrapper" id="search-wrapper">
+        <span class="search-icon">&#x1F50D;</span>
+        <input type="search" class="search-input" id="search-input" placeholder="Search plants, pots, articles..." autocomplete="off" aria-label="Search">
+        <div class="search-suggestions" id="search-suggestions" role="listbox"></div>
+      </div>
+
+      <div class="header-actions">
+        <button class="header-btn" aria-label="Sign in" title="Sign in">&#x1F464;</button>
+        <button class="header-btn" id="cart-toggle" aria-label="Cart" title="Shopping cart">
+          &#x1F6D2;
+          <span class="cart-count" id="cart-count" style="display:none">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════ Mobile Nav ═══════ -->
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <div class="mobile-nav-header">
+      <span style="font-family:var(--font-heading);font-weight:700;font-size:1.2rem;color:var(--green-forest)">&#x1F331; Flower Pot</span>
+      <button class="drawer-close" id="mobile-nav-close" aria-label="Close menu">&times;</button>
+    </div>
+    <a href="#/" class="nav-link" data-link data-mobile-link>Home</a>
+    <a href="#/shop" class="nav-link" data-link data-mobile-link>Shop</a>
+    <a href="#/care" class="nav-link" data-link data-mobile-link>Plant Care</a>
+    <a href="#/workshops" class="nav-link" data-link data-mobile-link>Workshops</a>
+    <a href="#/about" class="nav-link" data-link data-mobile-link>About</a>
+    <a href="#/contact" class="nav-link" data-link data-mobile-link>Contact</a>
+  </nav>
+
+  <!-- ═══════ Cart Drawer ═══════ -->
+  <div class="drawer-overlay" id="cart-overlay"></div>
+  <aside class="drawer" id="cart-drawer" aria-label="Shopping cart">
+    <div class="drawer-header">
+      <h3>Your Cart</h3>
+      <button class="drawer-close" id="cart-close" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="drawer-body" id="cart-items"></div>
+    <div class="drawer-footer" id="cart-footer"></div>
+  </aside>
+
+  <!-- ═══════ Quick View Modal ═══════ -->
+  <div class="modal-overlay" id="quick-view-overlay">
+    <div class="modal" id="quick-view-modal" role="dialog" aria-label="Quick view">
+      <div class="modal-header">
+        <h3 id="qv-title"></h3>
+        <button class="drawer-close" id="qv-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="qv-body"></div>
+      <div class="modal-footer" id="qv-footer"></div>
+    </div>
+  </div>
+
+  <!-- ═══════ Booking Modal ═══════ -->
+  <div class="modal-overlay" id="booking-overlay">
+    <div class="modal" id="booking-modal" role="dialog" aria-label="Book workshop">
+      <div class="modal-header">
+        <h3>Book Workshop</h3>
+        <button class="drawer-close" id="booking-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="booking-body"></div>
+    </div>
+  </div>
+
+  <!-- ═══════ Toast Container ═══════ -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- ═══════════════════════════════
+       PAGES
+       ═══════════════════════════════ -->
+  <main>
+
+    <!-- ─── HOME ─── -->
+    <div class="page" id="page-home">
+
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-content">
+            <div class="hero-badge">&#x1F33C; Late Spring Planting Guide</div>
+            <h1>Your garden starts here.</h1>
+            <p>Hand-picked plants, expert advice, and everything you need to grow something beautiful — from Portland's trusted garden center since 1998.</p>
+            <div class="hero-ctas">
+              <a href="#/shop" class="btn btn-primary btn-lg" data-link>Shop Spring Picks</a>
+              <a href="#/care" class="btn btn-secondary btn-lg" data-link>Read Plant Care</a>
+            </div>
+          </div>
+          <div class="hero-featured" id="hero-featured"></div>
+        </div>
+      </section>
+
+      <!-- Shop by Category -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Shop by Category</h2>
+            <p>Find exactly what your garden needs.</p>
+          </div>
+          <div class="category-grid" id="category-grid"></div>
+        </div>
+      </section>
+
+      <!-- Featured Collections -->
+      <section class="section" style="background: var(--parchment);">
+        <div class="container">
+          <div class="section-header">
+            <h2>Featured Collections</h2>
+            <p>Curated groups to match your growing conditions.</p>
+          </div>
+          <div class="collection-tabs" id="collection-tabs"></div>
+          <div class="grid grid-4" id="collection-products"></div>
+        </div>
+      </section>
+
+      <!-- Best Sellers Carousel -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Best Sellers</h2>
+            <p>Our most-loved plants and products.</p>
+          </div>
+          <div class="carousel-wrapper">
+            <button class="carousel-btn carousel-prev" id="carousel-prev" aria-label="Previous">&#8249;</button>
+            <div class="carousel" id="best-sellers-carousel"></div>
+            <button class="carousel-btn carousel-next" id="carousel-next" aria-label="Next">&#8250;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Plant Care Spotlight -->
+      <section class="section" style="background: var(--green-light);">
+        <div class="container">
+          <div class="section-header">
+            <h2>Plant Care Spotlight</h2>
+            <p>Tips and guides to help your garden flourish.</p>
+          </div>
+          <div class="grid grid-3" id="care-spotlight"></div>
+          <div style="text-align:center;margin-top:var(--sp-8);">
+            <a href="#/care" class="btn btn-secondary" data-link>&#x1F50D; Find Your Plant Guide</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Workshops Teaser -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Upcoming Workshops</h2>
+            <p>Learn something new — hands in the soil.</p>
+          </div>
+          <div class="grid grid-3" id="workshops-teaser"></div>
+          <div style="text-align:center;margin-top:var(--sp-8);">
+            <a href="#/workshops" class="btn btn-secondary" data-link>View All Workshops</a>
+            <a href="#" class="btn btn-ghost" style="color:var(--rose);">&#x1F381; Gift a Workshop</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Story -->
+      <section class="section story-section">
+        <div class="container">
+          <div class="story-grid">
+            <div class="story-image">&#x1F33F;</div>
+            <div class="story-content">
+              <div class="story-since">&#x1F3E1; Growing since 1998</div>
+              <h2>A Local Garden Center with Deep Roots</h2>
+              <p>Flower Pot started in Margaret Chen's backyard greenhouse with 50 plants and a handwritten sign. Twenty-eight years later, we're still family-run, still obsessed with helping things grow, and still right here on Garden Way.</p>
+              <p>We source every plant from Pacific Northwest growers, use only organic soils and treatments, and ship in 100% compostable packaging. Because the way we garden should be as good for the earth as it is for the gardener.</p>
+              <a href="#/about" class="btn btn-secondary" data-link>Our Full Story</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Newsletter -->
+      <section class="section newsletter-section">
+        <div class="container">
+          <h2>Weekly Garden Notes</h2>
+          <p>Seasonal tips, new arrivals, and a little garden wisdom — delivered once a week.</p>
+          <form class="newsletter-form" id="newsletter-form">
+            <div class="newsletter-input-group">
+              <input type="email" placeholder="Your email address" required aria-label="Email address">
+              <button type="submit" class="btn">Subscribe</button>
+            </div>
+            <div class="newsletter-checkboxes">
+              <label><input type="checkbox" checked> Indoor plants</label>
+              <label><input type="checkbox"> Veggies</label>
+              <label><input type="checkbox" checked> Flowers</label>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>What Our Customers Say</h2>
+          </div>
+          <div class="testimonial-grid" id="testimonials"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ─── SHOP ─── -->
+    <div class="page" id="page-shop">
+      <section class="section" style="padding-top:var(--sp-8);">
+        <div class="container">
+          <div class="section-header" style="margin-bottom:var(--sp-6);">
+            <h2>Shop</h2>
+            <p>Everything your garden needs, all in one place.</p>
+          </div>
+          <div class="shop-layout">
+            <aside class="filter-sidebar" id="filter-sidebar">
+              <div class="filter-header">
+                <h3>Filters</h3>
+                <button class="filter-clear" id="filter-clear">Clear all</button>
+              </div>
+              <div class="filter-group">
+                <h4>Category</h4>
+                <div id="filter-category"></div>
+              </div>
+              <div class="filter-group">
+                <h4>Light Needs</h4>
+                <label class="filter-option"><input type="checkbox" value="Low light"> Low light</label>
+                <label class="filter-option"><input type="checkbox" value="Indirect"> Indirect light</label>
+                <label class="filter-option"><input type="checkbox" value="Bright"> Bright light</label>
+                <label class="filter-option"><input type="checkbox" value="Full sun"> Full sun</label>
+              </div>
+              <div class="filter-group">
+                <h4>Difficulty</h4>
+                <label class="filter-option"><input type="checkbox" value="Beginner"> Beginner</label>
+                <label class="filter-option"><input type="checkbox" value="Easy"> Easy</label>
+                <label class="filter-option"><input type="checkbox" value="Moderate"> Moderate</label>
+                <label class="filter-option"><input type="checkbox" value="Intermediate"> Intermediate</label>
+              </div>
+              <div class="filter-group">
+                <h4>Pet-Safe</h4>
+                <label class="filter-option"><input type="checkbox" value="pet-safe"> Pet-safe only</label>
+              </div>
+              <div class="filter-group">
+                <h4>Price Range</h4>
+                <div class="price-range">
+                  <input type="number" id="price-min" placeholder="$0" min="0" aria-label="Minimum price">
+                  <span>&ndash;</span>
+                  <input type="number" id="price-max" placeholder="$99" min="0" aria-label="Maximum price">
+                </div>
+              </div>
+            </aside>
+            <div>
+              <div class="shop-toolbar">
+                <div class="shop-results" id="shop-results"></div>
+                <div class="shop-sort">
+                  <label for="shop-sort-select">Sort by:</label>
+                  <select id="shop-sort-select">
+                    <option value="featured">Featured</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="rating">Highest Rated</option>
+                    <option value="name">Name A–Z</option>
+                  </select>
+                </div>
+              </div>
+              <div class="product-grid" id="shop-grid"></div>
+              <div class="empty-state" id="shop-empty" style="display:none;">
+                <div class="empty-state-icon">&#x1F33E;</div>
+                <h3>No products match your filters</h3>
+                <p>Try adjusting your filters or <button class="filter-clear" id="filter-clear-2" style="display:inline;font-size:inherit;">clear all filters</button>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ─── PRODUCT DETAIL ─── -->
+    <div class="page" id="page-product">
+      <section class="section" style="padding-top:var(--sp-6);">
+        <div class="container">
+          <nav aria-label="Breadcrumb" style="margin-bottom:var(--sp-6);font-size:0.85rem;color:var(--text-muted);">
+            <a href="#/shop" data-link>Shop</a> <span style="margin:0 var(--sp-2);">/</span> <span id="product-breadcrumb"></span>
+          </nav>
+          <div class="product-detail" id="product-detail"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ─── PLANT CARE LIBRARY ─── -->
+    <div class="page" id="page-care">
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Plant Care Library</h2>
+            <p>Expert guides, seasonal tips, and troubleshooting for every kind of grower.</p>
+          </div>
+          <div class="care-library-search">
+            <div class="search-wrapper" style="flex:1;">
+              <span class="search-icon">&#x1F50D;</span>
+              <input type="search" class="search-input" id="care-search" placeholder="Search articles..." aria-label="Search articles">
+            </div>
+          </div>
+          <div class="care-tags" id="care-tags"></div>
+          <div class="grid grid-3" id="care-grid"></div>
+          <div class="empty-state" id="care-empty" style="display:none;">
+            <div class="empty-state-icon">&#x1F4DA;</div>
+            <h3>No articles found</h3>
+            <p>Try a different search term or category.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ─── ARTICLE DETAIL ─── -->
+    <div class="page" id="page-article">
+      <section class="section" style="padding-top:var(--sp-6);">
+        <div class="container">
+          <div class="article-detail" id="article-detail"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ─── WORKSHOPS ─── -->
+    <div class="page" id="page-workshops">
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Workshops &amp; Events</h2>
+            <p>Hands-on learning in our greenhouse and workshop room.</p>
+          </div>
+          <div class="workshop-toggle">
+            <button class="btn btn-sm collection-tab active" data-view="list">&#x1F4CB; List</button>
+            <button class="btn btn-sm collection-tab" data-view="calendar">&#x1F4C5; Calendar</button>
+          </div>
+          <div id="workshops-list"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ─── ABOUT ─── -->
+    <div class="page" id="page-about">
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Our Story</h2>
+            <p>From a backyard greenhouse to Portland's favorite garden center.</p>
+          </div>
+          <div class="timeline" id="timeline"></div>
+        </div>
+      </section>
+
+      <section class="section" style="background:var(--parchment);">
+        <div class="container">
+          <div class="section-header">
+            <h2>Meet the Team</h2>
+            <p>The people who make Flower Pot bloom.</p>
+          </div>
+          <div class="team-grid" id="team-grid"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Our Values</h2>
+            <p>How we grow — and why it matters.</p>
+          </div>
+          <div class="values-grid" id="values-grid"></div>
+        </div>
+      </section>
+
+      <section class="section" style="background:var(--green-light);">
+        <div class="container">
+          <div class="visit-section">
+            <div>
+              <h2 style="margin-bottom:var(--sp-4);">Visit Us</h2>
+              <p style="color:var(--text-secondary);margin-bottom:var(--sp-4);" id="visit-address"></p>
+              <div id="visit-hours" style="margin-bottom:var(--sp-4);"></div>
+              <a href="#/contact" class="btn btn-primary" data-link>Get Directions</a>
+            </div>
+            <div class="visit-map">&#x1F5FA; Map placeholder</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ─── CONTACT ─── -->
+    <div class="page" id="page-contact">
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Get in Touch</h2>
+            <p>Questions, feedback, or just want to talk plants? We'd love to hear from you.</p>
+          </div>
+          <div class="contact-layout">
+            <div>
+              <form id="contact-form" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="contact-name">Name *</label>
+                  <input class="form-input" type="text" id="contact-name" required>
+                  <div class="form-error" id="contact-name-error"></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="contact-email">Email *</label>
+                  <input class="form-input" type="email" id="contact-email" required>
+                  <div class="form-error" id="contact-email-error"></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="contact-subject">Subject</label>
+                  <select class="form-select" id="contact-subject">
+                    <option value="">Choose a topic...</option>
+                    <option>Plant care question</option>
+                    <option>Order inquiry</option>
+                    <option>Workshop booking</option>
+                    <option>Private event</option>
+                    <option>Wholesale inquiry</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="contact-message">Message *</label>
+                  <textarea class="form-textarea" id="contact-message" required placeholder="Tell us what's on your mind..."></textarea>
+                  <div class="form-error" id="contact-message-error"></div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Send Message</button>
+                <p class="form-hint" style="margin-top:var(--sp-3);text-align:center;">We typically respond within 24 hours.</p>
+              </form>
+            </div>
+            <div>
+              <div class="contact-info-cards" id="contact-info-cards"></div>
+              <div>
+                <h3 style="margin-bottom:var(--sp-5);">Frequently Asked Questions</h3>
+                <div id="contact-faqs"></div>
+              </div>
+              <div class="contact-map">&#x1F5FA; Map placeholder — 248 Garden Way, Portland, OR</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ─── DESIGN SYSTEM ─── -->
+    <div class="page" id="page-design-system">
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Design System</h2>
+            <p>Colors, typography, and components that make up Flower Pot.</p>
+          </div>
+
+          <div class="ds-section">
+            <h2>Colors</h2>
+            <h3 style="margin-bottom:var(--sp-4);">Greens</h3>
+            <div class="ds-colors" style="margin-bottom:var(--sp-6);">
+              <div class="ds-color-swatch"><div class="ds-color-box" style="background:var(--green-sage);"></div><div class="ds-color-name">Sage</div><div class="ds-color-value">#87A878</div></div>
+              <div class="ds-color-swatch"><div class="ds-color-box" style="background:var(--green-leaf);"></div><div class="ds-color-name">Leaf</div><div class="ds-color-value">#4A7C59</div></div>
+              <div class="ds-color-swatch"><div class="ds-color-box" style="background:var(--green-forest);"></div><div class="ds-color-name">Forest</div><div class="ds-color-value">#2D5016</div></div>
+              <div class="ds-color-swatch"><div class="ds-color-box" style="background:var(--green-light);"></div><div class="ds-color-name">Light</div><div class="ds-color-value">#E8F0E4</div></div>
+              <div class="ds-color-swatch"><div class="ds-color-box" style="background:var(--green-mint);"></div><div class="ds-color-name">Mint</div><div class="ds-color-value">#D4E7CB</div></div>
+            </div>
+            <h3 style="margin-bottom:var(--sp-4);">Warm Neutrals</h3>
+            <div class="ds-colors" style="margin-bottom:var(--sp-6);">
+              <div class="ds-color-swatch"><div class="ds-color-box" style="background:var(--cream);border:1px solid var(--border);"></div><div class="ds-color-name">Cream</div><div class="ds-color-value">#FFF8F0</div></div>
+              <div class="ds-color-swatch"><div class="ds-color-box" style="background:var(--parchment);"></div><div class="ds-color-name">Parchment</div><div class="ds-color-value">#F5ECD7</div></div>
+              <div class="ds-color-swatch"><div class="ds-color-box" style="background:var(--clay);"></div><div class="ds-color-name">Clay</div><div class="ds-color-value">#C4956A</div></div>
+              <div class="ds-color-swatch"><div class="ds-color-box" style="background:var(--brown);"></div><div class="ds-color-name">Brown</div><div class="ds-color-value">#5C4033</div></div>
+              <div class="ds-color-swatch"><div class="ds-color-box" style="background:var(--brown-dark);"></div><div class="ds-color-name">Brown Dark</div><div class="ds-color-value">#3A2A1F</div></div>
+            </div>
+            <h3 style="margin-bottom:var(--sp-4);">Flower Accents</h3>
+            <div class="ds-colors">
+              <div class="ds-color-swatch"><div class="ds-color-box" style="background:var(--rose);"></div><div class="ds-color-name">Rose</div><div class="ds-color-value">#D4817F</div></div>
+              <div class="ds-color-swatch"><div class="ds-color-box" style="background:var(--marigold);"></div><div class="ds-color-name">Marigold</div><div class="ds-color-value">#E8A838</div></div>
+              <div class="ds-color-swatch"><div class="ds-color-box" style="background:var(--lavender);"></div><div class="ds-color-name">Lavender</div><div class="ds-color-value">#9B8EC4</div></div>
+              <div class="ds-color-swatch"><div class="ds-color-box" style="background:var(--cornflower);"></div><div class="ds-color-name">Cornflower</div><div class="ds-color-value">#6195C8</div></div>
+            </div>
+          </div>
+
+          <div class="ds-section">
+            <h2>Typography</h2>
+            <div class="ds-type-sample" style="font-family:var(--font-heading);">
+              <h1>Heading 1 — Playfair Display</h1>
+              <h2>Heading 2 — The feel of a well-kept garden</h2>
+              <h3>Heading 3 — Timeless and warm</h3>
+              <h4>Heading 4 — Detail headings</h4>
+            </div>
+            <div class="ds-type-sample">
+              <p style="font-size:1.125rem;">Body large — Lato, the friendly sans-serif that pairs beautifully with Playfair Display.</p>
+              <p>Body — The default reading text for descriptions, articles, and interface copy.</p>
+              <p class="text-sm">Small text — Used for captions, metadata, and supporting information.</p>
+              <p class="text-xs text-muted">Extra small — Labels, badges, and fine print.</p>
+            </div>
+          </div>
+
+          <div class="ds-section">
+            <h2>Buttons</h2>
+            <div class="ds-buttons">
+              <button class="btn btn-primary">Primary</button>
+              <button class="btn btn-secondary">Secondary</button>
+              <button class="btn btn-ghost">Ghost</button>
+              <button class="btn btn-rose">Rose</button>
+              <button class="btn btn-marigold">Marigold</button>
+            </div>
+            <div class="ds-buttons">
+              <button class="btn btn-primary btn-sm">Small</button>
+              <button class="btn btn-primary">Default</button>
+              <button class="btn btn-primary btn-lg">Large</button>
+              <button class="btn btn-primary" disabled>Disabled</button>
+            </div>
+          </div>
+
+          <div class="ds-section">
+            <h2>Badges</h2>
+            <div class="ds-badges">
+              <span class="badge badge-new">New</span>
+              <span class="badge badge-sale">Sale</span>
+              <span class="badge badge-low-stock">Low Stock</span>
+              <span class="badge badge-pet-safe">Pet Safe</span>
+            </div>
+          </div>
+
+          <div class="ds-section">
+            <h2>Care Chips</h2>
+            <div class="ds-chips">
+              <span class="chip chip-light">&#x2600;&#xFE0F; Bright indirect</span>
+              <span class="chip chip-water">&#x1F4A7; Weekly</span>
+              <span class="chip chip-difficulty">&#x1F331; Beginner</span>
+              <span class="chip chip-pet">&#x1F43E; Not pet-safe</span>
+              <span class="chip">&#x1F321;&#xFE0F; 65–85°F</span>
+            </div>
+          </div>
+
+          <div class="ds-section">
+            <h2>Form Inputs</h2>
+            <div style="max-width:400px;">
+              <div class="form-group">
+                <label class="form-label">Default Input</label>
+                <input class="form-input" type="text" placeholder="Type something...">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Error State</label>
+                <input class="form-input error" type="text" value="bad@">
+                <div class="form-error">Please enter a valid email address.</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Select</label>
+                <select class="form-select">
+                  <option>Choose an option...</option>
+                  <option>Option A</option>
+                  <option>Option B</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-checkbox"><input type="checkbox" checked> I agree to terms</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="ds-section">
+            <h2>Quantity Stepper</h2>
+            <div class="qty-stepper">
+              <button aria-label="Decrease">&minus;</button>
+              <input type="number" value="1" min="1" max="10" aria-label="Quantity">
+              <button aria-label="Increase">&plus;</button>
+            </div>
+          </div>
+
+          <div class="ds-section">
+            <h2>Loading Skeleton</h2>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-6);max-width:800px;">
+              <div class="skeleton-card">
+                <div class="skeleton skeleton-image"></div>
+                <div style="padding:var(--sp-4);">
+                  <div class="skeleton skeleton-text" style="width:80%;"></div>
+                  <div class="skeleton skeleton-text" style="width:50%;"></div>
+                </div>
+              </div>
+              <div class="skeleton-card">
+                <div class="skeleton skeleton-image"></div>
+                <div style="padding:var(--sp-4);">
+                  <div class="skeleton skeleton-text" style="width:70%;"></div>
+                  <div class="skeleton skeleton-text" style="width:40%;"></div>
+                </div>
+              </div>
+              <div class="skeleton-card">
+                <div class="skeleton skeleton-image"></div>
+                <div style="padding:var(--sp-4);">
+                  <div class="skeleton skeleton-text" style="width:90%;"></div>
+                  <div class="skeleton skeleton-text" style="width:60%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ═══════ Footer ═══════ -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-text">&#x1F331; Flower Pot</div>
+          <div class="logo-tagline">Grow something lovely.</div>
+          <p id="footer-address"></p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram" title="Instagram">&#x1F4F7;</a>
+            <a href="#" aria-label="Facebook" title="Facebook">&#x1F310;</a>
+            <a href="#" aria-label="Pinterest" title="Pinterest">&#x1F4CC;</a>
+            <a href="#" aria-label="YouTube" title="YouTube">&#x25B6;&#xFE0F;</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#/shop" data-link>All Products</a></li>
+            <li><a href="#/shop/plants" data-link>Plants</a></li>
+            <li><a href="#/shop/pots" data-link>Pots &amp; Planters</a></li>
+            <li><a href="#/shop/soil" data-link>Soil &amp; Fertilizer</a></li>
+            <li><a href="#/shop/tools" data-link>Tools</a></li>
+            <li><a href="#/shop/seeds" data-link>Seeds</a></li>
+            <li><a href="#/shop/gifts" data-link>Gifts</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Learn</h4>
+          <ul>
+            <li><a href="#/care" data-link>Plant Care Library</a></li>
+            <li><a href="#/workshops" data-link>Workshops</a></li>
+            <li><a href="#/about" data-link>Our Story</a></li>
+            <li><a href="#/contact" data-link>Contact Us</a></li>
+            <li><a href="#/design-system" data-link>Design System</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Store Hours</h4>
+          <div class="footer-hours" id="footer-hours"></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Flower Pot. Portland, Oregon.</p>
+        <div class="footer-wisdom" id="footer-wisdom"></div>
+        <div class="footer-payments">
+          <span title="Visa">&#x1F4B3;</span>
+          <span title="Mastercard">&#x1F4B3;</span>
+          <span title="PayPal">&#x1F4B0;</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════ Scripts ═══════ -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
